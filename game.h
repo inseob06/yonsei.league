@@ -35,8 +35,8 @@ typedef struct {                    // 반 이닝 동안의 상황
 typedef struct {                    // 팀
     char name[20];
     int score[MAX_INNINGS];         // 이닝별 점수
-    int runs;                       // 총 득점 (R)
-    int hits;                       // 총 안타 (H)
+    int runs;                       // 총 (R)득점
+    int hits;                       // 총 (H)안타
     int batter;                     
 } Team;
 

@@ -1,4 +1,4 @@
-﻿// display.c - 신인섭
+﻿
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,7 +18,7 @@ int read_number(int min, int max)
             return n; 
         }
        
-        // 남은 입력 지우기
+        
         while ((c = getchar()) != '\n' && c != EOF) {
         }
         printf("%d~%d 사이 숫자를 다시 입력하세요: ", min, max);
@@ -44,7 +44,7 @@ void print_zone(int course, int aim)
             printf("[%d]", n);
             
         }
-        if (n % 3 == 0) { // 3칸마다 줄바꿈
+        if (n % 3 == 0) { 
             printf("\n");
             
         }

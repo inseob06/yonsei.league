@@ -1,25 +1,21 @@
-
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include "game.h"
 
 
-int is_next_to(int a, int b)
+int is_next_to(int a, int b) //1
 {
     int a_row = (a - 1) / 3;
     int a_col = (a - 1) % 3;
     int b_row = (b - 1) / 3;
     int b_col = (b - 1) % 3;
 
-    if (abs(a_row - b_row) + abs(a_col - b_col) == 1) {
-        return 1;
-    }
-    return 0;
+    return abs(a_row - b_row) + abs(a_col - b_col) == 1;
 }
 
 
-void choose_pitch(Pitch *p, Situation *s, int user)
+void choose_pitch(Pitch *p, Situation *s, int user)          //2
 {
     int ball_chance;
 
@@ -49,7 +45,7 @@ void choose_pitch(Pitch *p, Situation *s, int user)
 }
 
 
-int choose_swing(Pitch *p, Situation *s, int user)
+int choose_swing(Pitch *p, Situation *s, int user) //3
 {
     int swing_chance;
 
@@ -180,9 +176,9 @@ int play_at_bat(Team *bat, Situation *s, int user_bats)
     s->ball = 0;
     printf("\n▶ %s %d번 타자 등장!\n", bat->name, bat->batter);
 
-    while (1) {                                    // 한 번 돌 때마다 공 하나
+    while (1) {                                   
         printf("\n[%d 볼 %d 스트라이크]\n", s->ball, s->strike);
-        choose_pitch(&p, s, 1 - user_bats);        // 내가 타자(1)면 컴퓨터(0)가
+        choose_pitch(&p, s, 1 - user_bats);      
 
         aim = choose_swing(&p, s, user_bats);
 
@@ -231,6 +227,6 @@ int play_at_bat(Team *bat, Situation *s, int user_bats)
             return hit_result();
         }
     }
-    return OUT;  //뭐지
+    return OUT; 
 }
 

@@ -10,6 +10,8 @@ int main(void)
     Team com = { "컴퓨터", { 0 }, 0, 0, 1 };
     int innings;
     int i;
+    int last;
+    int done = 0;
 
     srand((unsigned int)time(NULL));
 
@@ -20,21 +22,45 @@ int main(void)
     innings = read_number(1, MAX_INNINGS);
 
     for (i = 0; i < innings; i++) {
-        
+        last = 0;
+        if (i == innings - 1) {
+            last = 1;   
+        }
+
+        // 초 (내가 공격)
         printf("\n%d회 초\n", i + 1);
         play_half(&me, &com, i, 1, 0);
 
+        
+        if (last == 1 && com.runs > me.runs) {
+            com.score[i] = -1;
+            done = i + 1;
+            break;
+        }
+
         // 말 (컴퓨터 공격)
         printf("\n%d회 말\n", i + 1);
-        play_half(&com, &me, i, 0, 0);
-        print_scoreboard(&me, &com, innings, i + 1);
+        play_half(&com, &me, i, 0, last);
+        done = i + 1;
+        print_scoreboard(&me, &com, innings, done);
     }
 
+    printf("\n경기 끝\n");
+    print_scoreboard(&me, &com, innings, done);
+    if (me.runs > com.runs) {
+        printf("%d : %d 내 팀 승리!\n", me.runs, com.runs);
+    }
+    else if (me.runs < com.runs) {
+        printf("%d : %d 컴퓨터 승리\n", me.runs, com.runs);
+    }
+    else {
+        printf("%d : %d 무승부\n", me.runs, com.runs);
+    }
     return 0;
 }
 
 
-// 3아웃 될 때까지 반복
+
 void play_half(Team* bat, Team* field, int inning, int user_bats, int last)
 {
     Situation s = { 0, 0, 0, { 0, 0, 0 } };
@@ -48,7 +74,7 @@ void play_half(Team* bat, Team* field, int inning, int user_bats, int last)
         scored = 0;
 
         if (r == OUT) {
-            
+
             if (s.strike < 3) {
                 k = rand() % 3;
                 if (k == 0) {

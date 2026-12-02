@@ -4,6 +4,7 @@
 #include <time.h>
 #include "game.h"
 
+
 int main(void)
 {
     Team me = { "내 팀", { 0 }, 0, 0, 1 };
@@ -58,8 +59,6 @@ int main(void)
     }
     return 0;
 }
-
-
 
 void play_half(Team* bat, Team* field, int inning, int user_bats, int last)
 {

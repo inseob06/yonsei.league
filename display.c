@@ -1,28 +1,9 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+﻿
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include "game.h"
 
-int read_number(int min, int max)
-{
-    int n;
-    int result;
-    int c;
-        while (1) {
-        result = scanf("%d", &n);
-        if (result == EOF) { 
-            exit(0);
-        }
-        if (result == 1 && n >= min && n <= max) {
-            return n; 
-        }
-       
-        
-        while ((c = getchar()) != '\n' && c != EOF) {
-        }
-        printf("%d~%d 사이 숫자를 다시 입력하세요: ", min, max);
-    }
-}
 
 void print_zone(int course, int aim)
 {
@@ -54,15 +35,24 @@ void print_zone(int course, int aim)
     }
 }
 
-void print_mark(int on)
+int read_number(int min, int max)
 {
-    if (on == 1) {
-        printf("●");
+    int n;
+    int result;
+    int c;
+        while (1) {
+        result = scanf("%d", &n);
+        if (result == EOF) { 
+            exit(0);
+        }
+        if (result == 1 && n >= min && n <= max) {
+            return n; 
+        }
+       
         
-    }
-    else {
-        printf("○");
-     
+        while ((c = getchar()) != '\n' && c != EOF) {
+        }
+        printf("%d~%d 사이 숫자를 다시 입력하세요: ", min, max);
     }
 }
 
@@ -76,6 +66,18 @@ void print_bases(Situation *s)
     printf("       ");
     print_mark(s->base[0]);
     printf(" 1루     %d아웃\n", s->outs);
+}
+
+void print_mark(int on)
+{
+    if (on == 1) {
+        printf("●");
+        
+    }
+    else {
+        printf("○");
+     
+    }
 }
 
 void print_scoreboard(Team *away, Team *home, int innings, int done)
